@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>JobSafe - Safety Score</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f5f7fb;
+text-align:center;
+padding:40px;
+}
+
+.container{
+background:white;
+width:650px;
+margin:auto;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+textarea{
+width:90%;
+height:140px;
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+button{
+margin-top:15px;
+padding:12px 25px;
+background:#4CAF50;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.score{
+font-size:40px;
+margin-top:20px;
+}
+
+.safe{color:green;}
+.warning{color:orange;}
+.danger{color:red;}
+
+ul{
+text-align:left;
+width:80%;
+margin:auto;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>JobSafe</h1>
+<p>Kiểm tra độ an toàn tin tuyển dụng</p>
+
+<textarea id="jobText" placeholder="Dán nội dung tuyển dụng"></textarea>
+
+<br>
+
+<button onclick="checkJob()">Kiểm tra Safety Score</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function checkJob(){
+
+let text=document.getElementById("jobText").value.toLowerCase();
+
+let score=100;
+let warnings=[];
+
+if(text.includes("đóng phí")){
+
+score-=40;
+warnings.push("Tin tuyển dụng yêu cầu đóng phí");
+
+}
+
+if(text.includes("30 triệu")||text.includes("40 triệu")){
+
+score-=20;
+warnings.push("Mức lương cao bất thường");
+
+}
+
+if(text.includes("việc nhẹ lương cao")){
+
+score-=20;
+warnings.push("Cụm từ thường gặp trong lừa đảo");
+
+}
+
+if(text.includes("telegram")||text.includes("zalo")){
+
+score-=10;
+warnings.push("Liên hệ qua tài khoản cá nhân");
+
+}
+
+let level="";
+let color="";
+
+if(score>=80){
+
+level="Tin tuyển dụng khá an toàn";
+color="safe";
+
+}
+
+else if(score>=50){
+
+level="Cần kiểm tra thêm";
+color="warning";
+
+}
+
+else{
+
+level="Nguy cơ lừa đảo cao";
+color="danger";
+
+}
+
+let warningHTML="";
+
+if(warnings.length>0){
+
+warningHTML="<ul>";
+
+warnings.forEach(w=>{
+
+warningHTML+="<li>"+w+"</li>";
+
+});
+
+warningHTML+="</ul>";
+
+}
+
+document.getElementById("result").innerHTML=
+
+"<div class='score "+color+"'>"+score+"/100</div>"+
+"<h3>"+level+"</h3>"+
+warningHTML;
+
+}
+
+</script>
+
+</body>
+</html>
